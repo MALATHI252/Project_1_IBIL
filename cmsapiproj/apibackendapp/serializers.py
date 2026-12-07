@@ -1,6 +1,9 @@
 from rest_framework import serializers
 from django.contrib.auth.hashers import make_password,check_password
 from .models import User
+from rest_framework_simplejwt.tokens import RefreshToken
+from rest_framework_simplejwt.settings import api_settings
+from rest_framework.exceptions import AuthenticationFailed
 class RegisterSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True)
     confirm_password=serializers.CharField(write_only=True)
@@ -48,10 +51,32 @@ class LoginSerializer(serializers.Serializer):
             raise serializers.ValidationError(
                 "invalid username or password"
             )
+        refresh=RefreshToken()
+        refresh['user_id']=user.id
+        
         data['user']=user
+        data['refresh']=str(refresh)
+        data['access']=str(refresh.access_token)
         return data
+class CustomTokenRefreshSerializer(serializers.Serializer):
+    refresh=serializers.CharField()
+    def validate(self,attrs):
+        refresh_token = RefreshToken(attrs['refresh'])
+        user_id = refresh_token.get(api_settings.USER_ID_CLAIM)
+        if user_id is None:
+            raise AuthenticationFailed("User ID not found in token")
 
-    
+        try:
+            User.objects.get(
+                **{api_settings.USER_ID_FIELD: user_id}
+            )
+        except User.DoesNotExist:
+            raise AuthenticationFailed("User not found")
+
+        return {
+            "access": str(refresh_token.access_token)
+        }
+        
        
 
 

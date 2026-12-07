@@ -11,3 +11,7 @@ class User(models.Model):
     profile_image=models.ImageField(upload_to='profile_images/',null=True,blank=True)
     def __str__(self):
         return self.username
+    @property
+    def is_authenticated(self):
+        return True
+    

@@ -44,6 +44,9 @@ function Login() {
                 });
             
             const data=response.data;
+            // Store JWT tokens in localStorage
+            localStorage.setItem('access', data.data.access);
+            localStorage.setItem('refresh', data.data.refresh);
             
                 setUsername("");
                  setPassword("");

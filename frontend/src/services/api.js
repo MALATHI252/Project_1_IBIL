@@ -6,7 +6,11 @@ const api = axios.create({
 api.interceptors.request.use(
     (config)=>{
         console.log("Sending API request");
-        return config;
+         const accessToken = localStorage.getItem('access');
+         if (accessToken) {
+            config.headers.Authorization = `Bearer ${accessToken}`;
+         }
+         return config;
     },
     (error)=>{
         return Promise.reject(error);

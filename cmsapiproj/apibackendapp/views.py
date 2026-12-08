@@ -66,21 +66,5 @@ class DashboardView(APIView):
                 "username":user.username,
                 "email":user.email}
         },status=status.HTTP_200_OK)
-
-from rest_framework.views import APIView
-from rest_framework.response import Response
-
-class TestRequestView(APIView):
-    authentication_classes = []
-    permission_classes = []
-
-    def post(self, request):
-        print("REQUEST DATA:", request.data)
-        print("CONTENT TYPE:", request.content_type)
-
-        return Response({
-            "received_data": request.data,
-            "content_type": request.content_type
-        })
 class CustomTokenRefreshView(TokenRefreshView):
     serializer_class = CustomTokenRefreshSerializer

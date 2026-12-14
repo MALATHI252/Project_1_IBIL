@@ -9,15 +9,18 @@ https://docs.djangoproject.com/en/6.1/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
-
+import os
 from pathlib import Path
+from dotenv import load_dotenv
 from decouple import config
 from datetime import timedelta
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
-
-
+load_dotenv(BASE_DIR/".env")
+JWT_SECRET_KEY=os.getenv('JWT_SECRET_KEY')
+if not JWT_SECRET_KEY:
+    raise ValueError("JWT_SECRET_KEY is missing")
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
@@ -141,6 +144,7 @@ CORS_ALLOWED_ORIGINS = [
     "http://127.0.0.1:5173",
       "http://localhost:5173"
 ]
+CORS_ALLOW_CREDENTIALS=True
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 REST_FRAMEWORK = {
@@ -152,3 +156,9 @@ SIMPLE_JWT = {
     "ACCESS_TOKEN_LIFETIME": timedelta(minutes=30),
     "REFRESH_TOKEN_LIFETIME": timedelta(days=7),
 }
+
+JWT_ACCESS_LIFETIME = timedelta(minutes=30)
+JWT_REFRESH_LIFETIME = timedelta(days=7)
+
+ACCESS_TOKEN_EXPIRY = 300
+REFRESH_TOKEN_EXPIRY = 7 * 24 * 60 * 60

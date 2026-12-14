@@ -44,13 +44,14 @@ function Login() {
                 });
             
             const data=response.data;
-            // Store JWT tokens in localStorage
-            localStorage.setItem('access', data.data.access);
-            localStorage.setItem('refresh', data.data.refresh);
+            // // Store JWT tokens in localStorage
+            // localStorage.setItem('access', data.data.access);
+            // localStorage.setItem('refresh', data.data.refresh);
+            sessionStorage.setItem('access',data.data.access);
             
                 setUsername("");
                  setPassword("");
-                 setError("");
+                //  setError("");
                  navigate("/dashboard",{
                     state: {
                      username: data.data.username,
@@ -59,9 +60,10 @@ function Login() {
                  });
                  }
             catch(err){
-                const data=err.response?.data;
-                if(data){
-                    setError(data.message||'Invalid username or password');
+                const serverData=err.response?.data;
+                if(serverData){
+                    setError(serverData.message||
+                        serverData.errors?.non_field_errors?.[0]||'Invalid username or password');
     }else{
         setError("Unable to connect to server");
     }

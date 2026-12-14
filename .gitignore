@@ -1,17 +1,24 @@
+/myvirtualvenv/
+**/myvirtualvenv/
 # Environment files
 .env
 .env.*
 !.env.example
+**/.env
+**/.env.*
 
-# Python virtual environment
+# Python virtual environments
 myvirtualenv/
 venv/
 __pycache__/
-*.pyc
+*.py[cod]
 
 # Node
 node_modules/
 dist/
+
+# Uploaded media
+media/
 
 # Logs
 *.log
@@ -21,14 +28,3 @@ dist/
 !.vscode/extensions.json
 .idea/
 .DS_Store
-myvirtualvenv/
-venv/
-__pycache__/
-*.pyc
-.
-media/
-.env
-**/.env
-myvirtualvenv/
-__pycache__/
-*.pyc

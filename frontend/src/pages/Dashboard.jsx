@@ -10,14 +10,25 @@ function Dashboard(){
    const [email, setEmail] = useState("");
    const [error, setError] = useState("");
    const [loading, setLoading] = useState(true);
-   const profileImage=location.state?.profile_image;
+   const [profileImage,setProfileImage]=useState(location.state?.profile_image||null);
    useEffect(()=>{
     async function fetchDashboard(){
         try{
-            const response=await api.get('dashboard/');
+           
+            const accessToken=sessionStorage.getItem('access');
+            if(!accessToken){
+                setError("Session expired.please login again");
+                return;
+            }
+            const response=await api.get('dashboard/',{
+                headers:{
+                    Authorization:`Bearer ${accessToken}`
+                }
+            });
             const data = response.data;
             setUsername(data.data.username);
             setEmail(data.data.email);
+            setProfileImage(data.data.profile_image || location.state?.profile_image || null);
         }catch(err){
             if(err.response?.status===401){
                 setError("Session expired.please login again");
@@ -30,10 +41,21 @@ function Dashboard(){
     }
     fetchDashboard();
    },[]);
-   const handleLogout=()=>{
-            localStorage.removeItem('access');
-            localStorage.removeItem('refresh');
-                navigate('/')
+   const handleLogout=async()=>{
+    try{
+        await api.post("logout/");
+        // const response=await api.post("logout/");
+        // console.log("Logout API:",response.data);
+    }catch(err){
+        console.log("Logout request failed:",err);
+    }finally{
+        sessionStorage.removeItem("access");
+        // console.log("Access token after logout:",sessionStorage.getItem("access"));
+        navigate("/",{replace:true});
+    }
+            // localStorage.removeItem('access');
+            // localStorage.removeItem('refresh');
+            //     navigate('/')
             };
             if (loading) {
         return <p>Loading dashboard...</p>;

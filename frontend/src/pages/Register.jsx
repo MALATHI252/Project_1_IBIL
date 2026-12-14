@@ -21,7 +21,7 @@ function Register(){
         if(email.trim()===""){
             setError("email is required");
         return false;}
-        if (!/^[a-zA-z0-9._%+-]+@[a-zA-Z0-9.-]+[a-zA-z]{2,}$/.test(email.trim())) {
+        if (!/^[a-zA-z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-z]{2,}$/.test(email.trim())) {
             setError("Please enter a valid email address");
             return false;
         }
@@ -94,7 +94,7 @@ function Register(){
                     errors?.confirm_password?.[0] ||
                     errors?.profile_image?.[0] ||
                     errors?.non_field_errors?.[0] ||
-                    serverData.message ||
+                    serverData?.message ||
                   "Registration failed"
                 );
          
